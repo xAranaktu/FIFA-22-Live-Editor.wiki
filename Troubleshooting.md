@@ -15,3 +15,10 @@ that draw on your screen. Like Fraps or RivaTuner etc.
 
 * "Launcher doesn't work/Don't want to inject"
     * If you can't make my launcher work, try other DLL injector. Read [Using other DLL injectors](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Using-other-DLL-Injectors) Guide
+
+* "My game is crashing when I click on player name in players editor" 
+    - You can try to:
+        - Use DirectX 11 instead of DirectX 12 (Check [FAQ](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Frequently-asked-questions) if you don't know how to do that)
+        - Disable loading images in the live editor settings.
+
+        ![](https://i.imgur.com/AjexWR5.png)
