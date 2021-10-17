@@ -46,8 +46,12 @@ Also, LUA Engine allows you to switch between lua states to access also in-game 
 * [InsertDBTableRow](#InsertDBTableRow)
 * [DeleteDBTableRow](#DeleteDBTableRow)
 * [EditDBTableField](#EditDBTableField)
-* [AddMinifaceToGenerate](#AddMinifaceToGenerate)
-* [GenerateMinifaces](#GenerateMinifaces)
+* [PlayerCaptureSetOutputDirectory](#PlayerCaptureSetOutputDirectory)
+* [PlayerCaptureSetSize](#PlayerCaptureSetSize)
+* [PlayerCaptureSetType](#PlayerCaptureSetType)
+* [PlayerCaptureSetCamera](#PlayerCaptureSetCamera)
+* [PlayerCaptureAddPlayer](#PlayerCaptureAddPlayer)
+* [PlayerCaptureStart](#PlayerCaptureStart)
 * [GetTransferBudget](#GetTransferBudget)
 * [SetTransferBudget](#SetTransferBudget)
 * [GetWageBudget](#GetWageBudget)
@@ -111,7 +115,7 @@ end
 
 Get current in-game date.
 In career it will return date from career_calendar.
-Outside of career it will be always 1st July 2019.
+Outside of career it will be always 1st July 2021.
 
 ### Syntax
 ```
@@ -141,7 +145,7 @@ Log("Current Date (day/month/year): " .. currentdate.day .. "/" .. currentdate.m
 > number
 > number
 > number
-> Current Date (day/month/year): 1/7/2019
+> Current Date (day/month/year): 1/7/2021
 ```
 ## GetUserTeamID
 
@@ -622,8 +626,8 @@ None
 
 ### Example
 ```
--- Juan Camilo Hernández will immediately back to Watford (if he is loaned out in your career)
-playerid = 237034 -- Juan Camilo Hernández
+-- Juan Camilo Hern�ndez will immediately back to Watford (if he is loaned out in your career)
+playerid = 237034 -- Juan Camilo Hern�ndez
 if (IsPlayerLoanedOut(playerid)) then
     TerminateLoan(playerid) 
 end
@@ -649,8 +653,8 @@ none
 
 ### Example
 ```
--- Delete Juan Camilo Hernández presigned contract(if he has one)
-playerid = 237034 -- Juan Camilo Hernández
+-- Delete Juan Camilo Hern�ndez presigned contract(if he has one)
+playerid = 237034 -- Juan Camilo Hern�ndez
 if (IsPlayerPresigned(playerid)) then
     DeletePresignedContract(playerid)
 end
@@ -674,8 +678,8 @@ Type: **Bool**
 
 ### Example
 ```
--- Check if Juan Camilo Hernández is loaned out
-playerid = 237034 -- Juan Camilo Hernández
+-- Check if Juan Camilo Hern�ndez is loaned out
+playerid = 237034 -- Juan Camilo Hern�ndez
 if (IsPlayerLoanedOut(playerid)) then
     Log("Player is Loaned out")
 else
@@ -702,8 +706,8 @@ Type: **Bool**
 
 ### Example
 ```
--- Juan Camilo Hernández will immediately back to Watford (if he is loaned out in your career)
-playerid = 237034 -- Juan Camilo Hernández
+-- Juan Camilo Hern�ndez will immediately back to Watford (if he is loaned out in your career)
+playerid = 237034 -- Juan Camilo Hern�ndez
 if (IsPlayerPresigned(playerid)) then
     Log("Player is presigned")
 else
@@ -1220,51 +1224,256 @@ Log(row.nationality.value)
 > Edited Firstname
 > 37
 ```
-## AddMinifaceToGenerate
-Add player to the queue for generating minifaces.
-Call [GenerateMinifaces](#GenerateMinifaces) to start generating.
+
+## PlayerCaptureSetOutputDirectory
+Set the directory where generated images will be saved.
+Directory must exist.
+Path is relative to the game installation directory, so "LiveEditorMods\\root\\Legacy\\data\\ui\\imgAssets\\heads" will store images in "<YOUR_GAME_INSTALLATION_DIR>\\LiveEditorMods\\root\\Legacy\\data\\ui\\imgAssets\\heads"
 
 **Constraints**: 
 - Can be executed only in Career Mode.
 ### Syntax
 ```
-void AddMinifaceToGenerate(int playerid, int teamid, string out_path)
+void PlayerCaptureSetOutputDirectory(string output_directory)
 ```
 ### Return
 void
 
 ### Example
 ```
-local data = {
-    {158023, 241}
-}
+-- Execute only if we are in career mode
+if not IsInCM() then return end
 
-local bIsInCM = IsInCM();
-if (bIsInCM) then
-    for i=1, #data do
-        local playerid = data[i][1] // Render headmodel from this playerid
-        local teamid = data[i][2]   // Render homekit from this teamid
-        if (teamid <= 0) then
-            teamid = 111
-        end
-        
-        // Path is relative to the game installation directory
-        local path = string.format("LiveEditorMods/root/Legacy/data/ui/imgAssets/heads/p%d.DDS", playerid)
-        
-        // Add to Queue
-        AddMinifaceToGenerate(playerid, teamid, path)
-    end
-    Log("Start Generating")
-    
-    // Start generating from queue
-    GenerateMinifaces()
-end
+-- Path is relative to the game installation directory
+PlayerCaptureSetOutputDirectory("LiveEditorMods\\root\\Legacy\\data\\ui\\imgAssets\\heads")
 
+-- 0 - Head and shoulders
+-- 1 - Head
+-- 2 - Body
+PlayerCaptureSetCamera(1)
+
+-- 256x256
+PlayerCaptureSetSize(256, 256)
+
+-- Image Type
+-- 0 - PNG
+-- 1 - DDS
+PlayerCaptureSetType(1)
+
+-- Add Messi Capture
+PlayerCaptureAddPlayer(158023, GetTeamIdFromPlayerId(158023))
+
+-- Add Cristiano Ronaldo Capture
+PlayerCaptureAddPlayer(20801, GetTeamIdFromPlayerId(20801))
+
+-- Add Iniesta Capture
+PlayerCaptureAddPlayer(41, GetTeamIdFromPlayerId(41))
+
+-- Start Capturing
+PlayerCaptureStart()
 ```
 
-## GenerateMinifaces
+## PlayerCaptureSetSize
+Set size of the image output
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+### Syntax
+```
+void PlayerCaptureSetSize(int width, int height)
+```
+### Return
+void
+
+### Example
+```
+-- Execute only if we are in career mode
+if not IsInCM() then return end
+
+-- Path is relative to the game installation directory
+PlayerCaptureSetOutputDirectory("LiveEditorMods\\root\\Legacy\\data\\ui\\imgAssets\\heads")
+
+-- 0 - Head and shoulders
+-- 1 - Head
+-- 2 - Body
+PlayerCaptureSetCamera(1)
+
+-- 256x256
+PlayerCaptureSetSize(256, 256)
+
+-- Image Type
+-- 0 - PNG
+-- 1 - DDS
+PlayerCaptureSetType(1)
+
+-- Add Messi Capture
+PlayerCaptureAddPlayer(158023, GetTeamIdFromPlayerId(158023))
+
+-- Add Cristiano Ronaldo Capture
+PlayerCaptureAddPlayer(20801, GetTeamIdFromPlayerId(20801))
+
+-- Add Iniesta Capture
+PlayerCaptureAddPlayer(41, GetTeamIdFromPlayerId(41))
+
+-- Start Capturing
+PlayerCaptureStart()
+```
+
+## PlayerCaptureSetType
+Set type of the image output
+0 - PNG
+1 - DDS (DXT5)
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+### Syntax
+```
+void PlayerCaptureSetType(int typ)
+```
+### Return
+void
+
+### Example
+```
+-- Execute only if we are in career mode
+if not IsInCM() then return end
+
+-- Path is relative to the game installation directory
+PlayerCaptureSetOutputDirectory("LiveEditorMods\\root\\Legacy\\data\\ui\\imgAssets\\heads")
+
+-- 0 - Head and shoulders
+-- 1 - Head
+-- 2 - Body
+PlayerCaptureSetCamera(1)
+
+-- 256x256
+PlayerCaptureSetSize(256, 256)
+
+-- Image Type
+-- 0 - PNG
+-- 1 - DDS
+PlayerCaptureSetType(1)
+
+-- Add Messi Capture
+PlayerCaptureAddPlayer(158023, GetTeamIdFromPlayerId(158023))
+
+-- Add Cristiano Ronaldo Capture
+PlayerCaptureAddPlayer(20801, GetTeamIdFromPlayerId(20801))
+
+-- Add Iniesta Capture
+PlayerCaptureAddPlayer(41, GetTeamIdFromPlayerId(41))
+
+-- Start Capturing
+PlayerCaptureStart()
+```
+
+## PlayerCaptureSetCamera
+Set Capture Camera
+0 - Head and Shoulders
+
+![](https://i.imgur.com/Vhq9jdb.png)
+
+1 - Head
+
+![](https://i.imgur.com/4qA78rQ.png)
+
+2 - Body 
+
+![](https://i.imgur.com/875CJY7.png)
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+### Syntax
+```
+void PlayerCaptureSetCamera(int cameraID)
+```
+### Return
+void
+
+### Example
+```
+-- Execute only if we are in career mode
+if not IsInCM() then return end
+
+-- Path is relative to the game installation directory
+PlayerCaptureSetOutputDirectory("LiveEditorMods\\root\\Legacy\\data\\ui\\imgAssets\\heads")
+
+-- 0 - Head and shoulders
+-- 1 - Head
+-- 2 - Body
+PlayerCaptureSetCamera(1)
+
+-- 256x256
+PlayerCaptureSetSize(256, 256)
+
+-- Image Type
+-- 0 - PNG
+-- 1 - DDS
+PlayerCaptureSetType(1)
+
+-- Add Messi Capture
+PlayerCaptureAddPlayer(158023, GetTeamIdFromPlayerId(158023))
+
+-- Add Cristiano Ronaldo Capture
+PlayerCaptureAddPlayer(20801, GetTeamIdFromPlayerId(20801))
+
+-- Add Iniesta Capture
+PlayerCaptureAddPlayer(41, GetTeamIdFromPlayerId(41))
+
+-- Start Capturing
+PlayerCaptureStart()
+```
+
+## PlayerCaptureAddPlayer
+Add player to the queue for generating minifaces.
+Call [PlayerCaptureStart](#PlayerCaptureStart) to start generating.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+### Syntax
+```
+void PlayerCaptureAddPlayer(int playerid, int teamid)
+```
+### Return
+void
+
+### Example
+```
+-- Execute only if we are in career mode
+if not IsInCM() then return end
+
+-- Path is relative to the game installation directory
+PlayerCaptureSetOutputDirectory("LiveEditorMods\\root\\Legacy\\data\\ui\\imgAssets\\heads")
+
+-- 0 - Head and shoulders
+-- 1 - Head
+-- 2 - Body
+PlayerCaptureSetCamera(1)
+
+-- 256x256
+PlayerCaptureSetSize(256, 256)
+
+-- Image Type
+-- 0 - PNG
+-- 1 - DDS
+PlayerCaptureSetType(1)
+
+-- Add Messi Capture
+PlayerCaptureAddPlayer(158023, GetTeamIdFromPlayerId(158023))
+
+-- Add Cristiano Ronaldo Capture
+PlayerCaptureAddPlayer(20801, GetTeamIdFromPlayerId(20801))
+
+-- Add Iniesta Capture
+PlayerCaptureAddPlayer(41, GetTeamIdFromPlayerId(41))
+
+-- Start Capturing
+PlayerCaptureStart()
+```
+
+## PlayerCaptureStart
 Generate minifaces for players in queue.
-Add players by calling [AddMinifaceToGenerate](#AddMinifaceToGenerate)
+Add players by calling [PlayerCaptureAddPlayer](#PlayerCaptureAddPlayer)
 
 On my PC it takes around 2s to generate one miniface, so be prepared that if you want to generate a lot of minifaces you will need to wait a while.
 
@@ -1272,38 +1481,43 @@ On my PC it takes around 2s to generate one miniface, so be prepared that if you
 - Can be executed only in Career Mode.
 ### Syntax
 ```
-void GenerateMinifaces()
+void PlayerCaptureStart()
 ```
 ### Return
 void
 
 ### Example
 ```
-local data = {
-    {158023, 241}
-}
+-- Execute only if we are in career mode
+if not IsInCM() then return end
 
-local bIsInCM = IsInCM();
-if (bIsInCM) then
-    for i=1, #data do
-        local playerid = data[i][1] // Render headmodel from this playerid
-        local teamid = data[i][2]   // Render homekit from this teamid
-        if (teamid <= 0) then
-            teamid = 111
-        end
-        
-        // Path is relative to the game installation directory
-        local path = string.format("LiveEditorMods/root/Legacy/data/ui/imgAssets/heads/p%d.DDS", playerid)
-        
-        // Add to Queue
-        AddMinifaceToGenerate(playerid, teamid, path)
-    end
-    Log("Start Generating")
-    
-    // Start generating from queue
-    GenerateMinifaces()
-end
+-- Path is relative to the game installation directory
+PlayerCaptureSetOutputDirectory("LiveEditorMods\\root\\Legacy\\data\\ui\\imgAssets\\heads")
 
+-- 0 - Head and shoulders
+-- 1 - Head
+-- 2 - Body
+PlayerCaptureSetCamera(1)
+
+-- 256x256
+PlayerCaptureSetSize(256, 256)
+
+-- Image Type
+-- 0 - PNG
+-- 1 - DDS
+PlayerCaptureSetType(1)
+
+-- Add Messi Capture
+PlayerCaptureAddPlayer(158023, GetTeamIdFromPlayerId(158023))
+
+-- Add Cristiano Ronaldo Capture
+PlayerCaptureAddPlayer(20801, GetTeamIdFromPlayerId(20801))
+
+-- Add Iniesta Capture
+PlayerCaptureAddPlayer(41, GetTeamIdFromPlayerId(41))
+
+-- Start Capturing
+PlayerCaptureStart()
 ```
 
 ## GetTransferBudget
