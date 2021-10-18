@@ -8,7 +8,7 @@ Before you edit anything, you should make a backup of your save. Simply save you
 
 # Player Career Mode
 If you are playing player career mode and you want to use created player, please use the player created **before** you start the career and while starting career choose "use real player".
-If you pick "Create Your Pro" you won't be able to edit permanently many things, like workrates or tattoos.
+If you pick "Create Your Pro" you won't be able to edit permanently many things, like workrates, tattoos or [even attributes because of the Player Growth Tree](https://www.patreon.com/posts/player-career-22-57550337) any many other things.
 
 ![](https://i.imgur.com/TEkvehn.png)
 
