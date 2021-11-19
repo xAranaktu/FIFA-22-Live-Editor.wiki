@@ -12,6 +12,9 @@ Also, LUA Engine allows you to switch between lua states to access also in-game 
 * [Log](#Log)
 * [MessageBox](#MessageBox)
 * [IsInCM](#IsInCM)
+* [GetSaveUID](#GetSaveUID)
+* [GetCompetitionNameByID](#GetCompetitionNameByID)
+* [GetCompetitionNameByObjID](#GetCompetitionNameByObjID)
 * [GetCurrentDate](#GetCurrentDate)
 * [GetUserTeamID](#GetUserTeamID)
 * [GetTeamIdFromPlayerId](#GetTeamIdFromPlayerId)
@@ -25,6 +28,8 @@ Also, LUA Engine allows you to switch between lua states to access also in-game 
 * [ReloadPlayersManager](#ReloadPlayersManager)
 * [PlayerHasDevelopementPlan](#PlayerHasDevelopementPlan)
 * [PlayerSetValueInDevelopementPlan](#PlayerSetValueInDevelopementPlan)
+* [GetPlayersStats](#GetPlayersStats)
+* [GetPlayerStats](#GetPlayerStats)
 * [TransferPlayer](#TransferPlayer)
 * [LoanPlayer](#LoanPlayer)
 * [ReleasePlayerFromTeam](#ReleasePlayerFromTeam)
@@ -109,6 +114,108 @@ end
 ```
 > boolean
 > In career mode
+```
+
+## GetSaveUID
+
+Get career save unique identifier.
+
+Identifier is stored in "sponsors" database table in "name" field as a 31 char long string where "adsponserid" == 8181 (I hope the 8181 ID isn't used by any mod).
+
+Generates new UID on first call if doesn't exists.
+
+In case of any problems the function will return empty string.
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+string GetSaveUID()
+```
+### Return
+Type: **String**
+- 31 char long string
+- OnError: Return empty string and write error in log file.
+
+### Example
+```
+local bIsInCM = IsInCM();
+
+if (bIsInCM) then
+    -- ReloadDB()
+    local UID = GetSaveUID()
+    
+    Log(type(UID))
+    Log(string.len(UID))
+    Log(UID)
+end
+
+```
+```
+> string
+> 31
+> 104cde1628794d4aad00d081fe19343
+```
+
+## GetCompetitionNameByID
+
+Get Competition name by ID.
+The name is loaded from "IdMap.json" file, from "compids" key. You can add there your custom competitions.
+
+### Syntax
+```
+string GetCompetitionNameByID(int competition_id)
+```
+### Return
+Type: **String**
+- Name of the Competition
+- OnError: Returns competition_id id with "C" prefix.
+
+### Example
+```
+
+Log(GetCompetitionNameByID(10))
+Log(GetCompetitionNameByID(19))
+
+-- This doesn't exists
+Log(GetCompetitionNameByID(22222))
+
+```
+```
+> Eredivisie
+> Bundesliga
+> C22222
+```
+
+## GetCompetitionNameByObjID
+
+Get Competition name by Object ID.
+The name is loaded from "IdMap.json" file, from "compobjids" key. You can add there your custom competitions.
+
+### Syntax
+```
+string GetCompetitionNameByObjID(int competition_obj_id)
+```
+### Return
+Type: **String**
+- Name of the Competition
+- OnError: Returns competition_id id with "COBJ" prefix.
+
+### Example
+```
+
+Log(GetCompetitionNameByObjID(1098))
+Log(GetCompetitionNameByObjID(985))
+
+-- This doesn't exists
+Log(GetCompetitionNameByObjID(22222))
+
+```
+```
+> Eredivisie
+> Bundesliga
+> COBJ22222
 ```
 
 ## GetCurrentDate
@@ -471,6 +578,112 @@ end
 
 ```
 
+## GetPlayersStats
+
+Get the current season stats of all players.
+Game generate the stats only for players that play in the same competitions as you + european & international cups.
+
+### Syntax
+```
+array GetPlayersStats()
+```
+### Return
+Type: **Array**
+
+Array of items:
+Key(string)-Value(int) pair.
+
+Valid keys: 
+- teamid
+- playerid
+- compobjid
+- avg               (needs to be devided by num of apps to get correct avg)
+- goals
+- yellow
+- red
+- app
+- assists
+- clean_sheets
+- motm              (not sure if data is correct)
+- two_yellow        (not sure if data is correct)
+- goals_conceded    (not sure if data is correct)
+- saves             (not sure if data is correct)
+
+### Example
+```
+
+local stats = GetPlayersStats()
+
+Log(string.format("GetPlayersStats - N of items: %d", #stats))
+
+-- First player, firt competition
+local player = stats[1]
+
+Log(string.format(
+    "%s (ID: %d) - Goals: %d",
+    GetPlayerName(player.playerid), player.playerid, player.goals
+))
+
+```
+```
+> GetPlayersStats - N of items: 6962
+> Pierluigi Gollini (ID: 211515) - Goals: 0
+```
+
+## GetPlayerStats
+
+Get the current season stats for player by ID.
+
+### Syntax
+```
+Array GetPlayerStats(int playerid)
+```
+### Return
+Type: **Array**
+
+Array of items:
+Key(string)-Value(int) pair.
+
+Valid keys: 
+- teamid
+- playerid
+- compobjid
+- avg               (needs to be devided by num of apps to get correct avg)
+- goals
+- yellow
+- red
+- app
+- assists
+- clean_sheets
+- motm              (not sure if data is correct)
+- two_yellow        (not sure if data is correct)
+- goals_conceded    (not sure if data is correct)
+- saves             (not sure if data is correct)
+
+### Example
+```
+-- 211515 = Pierluigi Gollini 
+-- He got stats in my career, may not in yours.
+local stats = GetPlayerStats(211515)
+
+Log(string.format("GetPlayerStats - N of items: %d", #stats))
+
+for i=1, #stats do
+    local player = stats[i]
+    Log(string.format(
+    "%s (ID: %d) in Competition: %s - Goals: %d",
+    GetPlayerName(player.playerid), player.playerid, GetCompetitionNameByObjID(player.compobjid), player.goals
+))
+end
+
+```
+```
+> GetPlayerStats - N of items: 3
+> Pierluigi Gollini (ID: 211515) in Competition: FIFA World Cup™ - Goals: 0
+> Pierluigi Gollini (ID: 211515) in Competition: EC Qualifiers - Goals: 0
+> Pierluigi Gollini (ID: 211515) in Competition: UECL - Goals: 0
+```
+
 ## TransferPlayer
 
 **WARNING**
@@ -626,8 +839,8 @@ None
 
 ### Example
 ```
--- Juan Camilo Hern�ndez will immediately back to Watford (if he is loaned out in your career)
-playerid = 237034 -- Juan Camilo Hern�ndez
+-- Juan Camilo Hernández will immediately back to Watford (if he is loaned out in your career)
+playerid = 237034 -- Juan Camilo Hernández
 if (IsPlayerLoanedOut(playerid)) then
     TerminateLoan(playerid) 
 end
@@ -653,8 +866,8 @@ none
 
 ### Example
 ```
--- Delete Juan Camilo Hern�ndez presigned contract(if he has one)
-playerid = 237034 -- Juan Camilo Hern�ndez
+-- Delete Juan Camilo Hernández presigned contract(if he has one)
+playerid = 237034 -- Juan Camilo Hernández
 if (IsPlayerPresigned(playerid)) then
     DeletePresignedContract(playerid)
 end
@@ -678,8 +891,8 @@ Type: **Bool**
 
 ### Example
 ```
--- Check if Juan Camilo Hern�ndez is loaned out
-playerid = 237034 -- Juan Camilo Hern�ndez
+-- Check if Juan Camilo Hernández is loaned out
+playerid = 237034 -- Juan Camilo Hernández
 if (IsPlayerLoanedOut(playerid)) then
     Log("Player is Loaned out")
 else
@@ -706,8 +919,8 @@ Type: **Bool**
 
 ### Example
 ```
--- Juan Camilo Hern�ndez will immediately back to Watford (if he is loaned out in your career)
-playerid = 237034 -- Juan Camilo Hern�ndez
+-- Juan Camilo Hernández will immediately back to Watford (if he is loaned out in your career)
+playerid = 237034 -- Juan Camilo Hernández
 if (IsPlayerPresigned(playerid)) then
     Log("Player is presigned")
 else
@@ -1626,4 +1839,3 @@ Log(type(wage_budget))
 > wage_budget: 1234567
 > number
 ```
-
