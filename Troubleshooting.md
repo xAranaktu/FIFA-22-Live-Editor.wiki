@@ -15,7 +15,7 @@ that draw on your screen. Like Fraps or RivaTuner etc.
 
 * "Launcher doesn't work/Don't want to inject"
     * Add the launcher to exceptions in your antivirus (or at least make sure it's not blocked)
-    * Make sure that the tool isn't in path that contains special characters in it. For example, if the live editor launcher won't work if it's located in "C:\不在不" or "C:\Users\ńić\Desktop"
+    * Make sure that the tool isn't in path that contains special characters in it. For example, the live editor launcher won't work if it's located in "C:\不在不" or "C:\Users\ńić\Desktop"
     * If you still can't make my launcher work, try other DLL injector. Read [Using other DLL injectors](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Using-other-DLL-Injectors) Guide
 
 * "My game is crashing when I click on player name in players editor" 
