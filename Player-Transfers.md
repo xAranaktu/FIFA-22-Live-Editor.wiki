@@ -1,10 +1,8 @@
-This will only work in CAREER MODE!
-
-# Transferring players in career mode
+# Transferring player
 
 Video here -> [FIFA 22 Transferring player with Live Editor](https://youtu.be/_zDLpqfasPM)
 
-You can transfer the players from your team and to your team. Transfer will go through even if the transfer window is closed.
+You can transfer the players from your team and to your team. Transfer will go through even if the transfer window is closed or the team is transfer banned.
 
 
 1. Open Menu and Players editor

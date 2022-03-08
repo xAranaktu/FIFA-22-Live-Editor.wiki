@@ -64,6 +64,9 @@ Also, LUA Engine allows you to switch between lua states to access also in-game 
 * [SetTransferBudget](#SetTransferBudget)
 * [GetWageBudget](#GetWageBudget)
 * [SetWageBudget](#SetWageBudget)
+* [AddTransferBan](#AddTransferBan)
+* [RemoveTransferBan](#RemoveTransferBan)
+* [IsTeamTransferBanned](#IsTeamTransferBanned)
 
 ## Data Types
 
@@ -2088,3 +2091,106 @@ Log(type(wage_budget))
 > number
 ```
 
+## AddTransferBan
+
+Transfer bans team
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void AddTransferBan(int teamid, int ban_until_day, int ban_until_month, int ban_until_year)
+```
+### Return
+Type: void
+
+### Example
+```
+if (not IsInCM()) then
+    Log("Transfer Bans are career mode only feature.")
+    return
+end
+
+-- Transfer ban team with ID 241 (which is FC Barcelona)
+-- Until 1st Feb 2030
+AddTransferBan(241, 1, 2, 2030)
+
+```
+```
+```
+
+## RemoveTransferBan
+
+Unban team
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+void RemoveTransferBan(int teamid)
+```
+### Return
+Type: void
+
+### Example
+```
+if (not IsInCM()) then
+    Log("Transfer Bans are career mode only feature.")
+    return
+end
+
+-- Unban team with ID 241
+RemoveTransferBan(241)
+
+```
+```
+```
+
+## IsTeamTransferBanned
+
+Check if team is transfer banned
+
+**Constraints**: 
+- Can be executed only in Career Mode.
+
+### Syntax
+```
+bool IsTeamTransferBanned(int teamid)
+```
+### Return
+Type: bool
+- True if team is transfer banned, otherwise false
+
+### Example
+```
+if (not IsInCM()) then
+    Log("Transfer Bans are career mode only feature.")
+    return
+end
+
+-- Transfer ban team with ID 241 (which is FC Barcelona)
+-- Until 1st Feb 2030
+AddTransferBan(241, 1, 2, 2030)
+
+if (IsTeamTransferBanned(241)) then
+    Log("FC Barcelona is transfer banned")
+else
+    Log("FC Barcelona isn't transfer banned")
+end
+
+-- Unban team with ID 241
+RemoveTransferBan(241)
+
+if (IsTeamTransferBanned(241)) then
+    Log("FC Barcelona is transfer banned")
+else
+    Log("FC Barcelona isn't transfer banned")
+end
+
+```
+```
+> FC Barcelona is transfer banned
+> FC Barcelona isn't transfer banned
+```

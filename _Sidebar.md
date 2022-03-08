@@ -7,6 +7,7 @@
     * [Editing Game Database](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Editing-Game-Database)
     * [Editing Player](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Editing-Player)
     * [Player Transfers](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Player-Transfers)
+    * [Transfer Ban System](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Transfer-Bans)
     * [Generating Miniface](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Generating-Miniface)
     * [Importing Miniface](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Importing-Miniface)
     * [Editing Team Formation](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Editing-Team-Formation)
