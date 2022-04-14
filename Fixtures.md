@@ -10,6 +10,8 @@ To load fixtures editor simply find the team in teams editor and the click on "F
 
 # Favourite and Disliked Teams
 
+![](https://i.imgur.com/omM0X4A.png)
+
 People who used my career mode cheat table for FIFA 20 or FIFA 21 should remember match-fixing and favourite teams feature. Now it's also available in the Live Editor :)
 
 **WORKS ONLY FOR QUICK SIMMED GAMES!**
