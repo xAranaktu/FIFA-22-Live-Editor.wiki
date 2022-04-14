@@ -11,5 +11,7 @@
     * [Generating Miniface](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Generating-Miniface)
     * [Importing Miniface](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Importing-Miniface)
     * [Editing Team Formation](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Editing-Team-Formation)
+    * [Standings](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Standings)
+    * [Fixtures](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Fixtures)
     * [Modding Legacy Files](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Modding-legacy-files)
     * [Using other DLL injectors](https://github.com/xAranaktu/FIFA-22-Live-Editor/wiki/Using-other-DLL-Injectors)
