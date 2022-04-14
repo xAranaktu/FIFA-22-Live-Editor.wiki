@@ -22,3 +22,5 @@ If you don't know how to use tool, Check [Getting Started](https://github.com/xA
 ![](https://i.imgur.com/pgQStaD.png)
 ![](https://i.imgur.com/mH7G1gO.png)
 ![](https://i.imgur.com/etIRoCG.png)
+![](https://i.imgur.com/4h8KWSW.png)
+![](https://i.imgur.com/kVWjlXD.png)
