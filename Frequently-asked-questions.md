@@ -11,6 +11,16 @@
 * __Where can I report bug?__
   - On [Discord](https://discord.gg/va9EtdB) or [here](https://github.com/xAranaktu/FIFA-22-Live-Editor/labels/bug)
 
+* __Where can I find live editor logs?__
+  - In the same directory where you have live editor, in *Logs* folder 
+
+![](https://i.imgur.com/lVYy6HQ.png)
+
+* __Where can I find crash dumps?__
+  - In Documents -> FIFA 22 -> CrashDumps. I usually only need the latest one, so sort them by "Date Modified" if you have a lot of files there.
+
+![](https://i.imgur.com/zjsBhLi.png)
+
 * __How can I switch to DirectX 11?__
     - Close the game and fifaconfig
     - Open `Documents\FIFA 22\fifasetup.ini` file with notepad
