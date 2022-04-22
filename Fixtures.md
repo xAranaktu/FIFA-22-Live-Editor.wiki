@@ -31,11 +31,12 @@ The match date here is stored in format YYYYMMDD, so, for example number 2026080
 9th October 2026. You can change the number to change the date of the match. Doing this may lead to undefined behavior  including game crashes or even completely breaking your career save, so overall it's not recommended.
 
 If you decide to take the risk then try to avoid situations like:
-    - Reschedule only club league games (stay away from all kind of cups or international games)
-    - Avoid situations where one of the clubs will have multiple games scheduled on an single day
-    - Reschedules the games as early as possible.
-    - Don't reschedule the games at match day. Especially the game that you have to play today.
-    - Don't set dates in the past, lol
+
+    * Reschedule only club league games (stay away from all kind of cups or international games)
+    * Avoid situations where one of the clubs will have multiple games scheduled on an single day
+    * Reschedules the games as early as possible.
+    * Don't reschedule the games at match day. Especially the game that you have to play today.
+    * Don't set dates in the past, lol
 
 That's the most obvious things that comes to my mind that can be dangerous.
 
